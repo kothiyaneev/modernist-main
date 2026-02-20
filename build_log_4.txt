@@ -1,0 +1,19 @@
+
+> modernist@0.1.0 build
+> next build
+
+▲ Next.js 16.1.6 (Turbopack)
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 11.5s
+  Running TypeScript ...
+  Collecting page data using 15 workers ...
+  Generating static pages using 15 workers (0/46) ...
+Error occurred prerendering page "/about". Read more: https://nextjs.org/docs/messages/prerender-error
+Error: useToast must be used within a ToastProvider
+    at <unknown> (D:\ok\modernist-main\.next\server\chunks\ssr\[root-of-the-server]__ca384679._.js:1:6627)
+    at h (D:\ok\modernist-main\.next\server\chunks\ssr\[root-of-the-server]__ca384679._.js:1:6691) {
+  digest: '1810119320'
+}
+Export encountered an error on /about/page: /about, exiting the build.
+⨯ Next.js build worker exited with code: 1 and signal: null

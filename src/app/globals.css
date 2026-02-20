@@ -1,0 +1,207 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ═══════════════════════════════════════
+   MODERNIST — Global Styles
+   Written mobile-first. Desktop overrides with lg:
+   ═══════════════════════════════════════ */
+
+/* CSS Reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Root variables */
+:root {
+  --brand-black: #0a0a0a;
+  --brand-white: #fafaf8;
+  --brand-gray: #f0f0ee;
+  --font-serif: var(--font-cormorant), Georgia, 'Times New Roman', serif;
+  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Easing curves — used everywhere for consistency */
+  --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Touch spacing */
+  --touch-target: 44px;
+
+  /* Safe areas */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+}
+
+html {
+  /* Better text rendering */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  /* Prevent horizontal overflow */
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--brand-white);
+  color: var(--brand-black);
+  /* iOS momentum scroll */
+  -webkit-overflow-scrolling: touch;
+  /* Prevent horizontal scroll */
+  overflow-x: hidden;
+  /* Prevent overscroll bounce — feels app-like */
+  overscroll-behavior: none;
+}
+
+/* ── TYPOGRAPHY ── */
+h1, h2, h3, .font-serif { font-family: var(--font-serif); }
+
+/* ── TOUCH OPTIMIZATION ── */
+/* These two lines eliminate awkwardness on mobile */
+button, a, [role="button"], input, select, textarea {
+  /* Removes the 300ms tap delay on ALL mobile browsers */
+  touch-action: manipulation;
+  /* Removes the ugly blue tap highlight */
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ── TOUCH TARGETS ── */
+/* Every interactive element must be at least 44×44px */
+/* This prevents mis-taps and frustration on mobile */
+.interactive {
+  min-height: var(--touch-target);
+  min-width: var(--touch-target);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── IMAGES — ZERO LAYOUT SHIFT ── */
+/* Reserve space before image loads */
+img, video {
+  display: block;
+  max-width: 100%;
+}
+
+/* ── ASPECT RATIO CONTAINERS ── */
+/* Set these BEFORE the image loads = zero CLS */
+.aspect-product { aspect-ratio: 3 / 4; }
+.aspect-hero    { aspect-ratio: 16 / 9; }
+.aspect-square  { aspect-ratio: 1 / 1; }
+.aspect-wide    { aspect-ratio: 21 / 9; }
+
+/* ── ANIMATIONS — GPU ONLY ── */
+/* NEVER animate: width, height, top, left, margin, padding */
+/* They trigger layout recalculation = jank */
+/* ALWAYS use: transform, opacity */
+/* They run on GPU compositor thread = silky smooth */
+
+/* Hints browser to prepare GPU layer for animated elements */
+.will-animate {
+  will-change: transform, opacity;
+  /* Remove after animation ends — frees GPU memory */
+}
+
+/* ── RESPECT REDUCED MOTION ── */
+/* Some users have vestibular disorders — animations make them sick */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ── SKELETON SHIMMER ── */
+/* Used for loading states — never show blank white */
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--brand-gray) 25%,
+    #e8e8e6        50%,
+    var(--brand-gray) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+
+/* ── SCROLL SNAP (Mobile product images) ── */
+/* CSS-native, no JS = zero jank, zero memory overhead */
+.scroll-snap-x {
+  scroll-snap-type: x mandatory;
+  overflow-x: auto;
+  scrollbar-width: none; /* Firefox */
+  -webkit-overflow-scrolling: touch;
+}
+.scroll-snap-x::-webkit-scrollbar { display: none; }
+.scroll-snap-item { scroll-snap-align: start; }
+
+/* ── BODY SPACING (Mobile only) ── */
+@media (max-width: 1023px) {
+  body {
+    /* Top: announcement bar (28px) + nav bar (56px) */
+    /* padding-top: 84px; */
+    /* Bottom: bottom navigation bar */
+    padding-bottom: calc(64px + var(--safe-bottom));
+  }
+}
+
+/* ── CUSTOM SCROLLBAR (Desktop only) ── */
+@media (min-width: 1024px) {
+  ::-webkit-scrollbar       { width: 3px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(10,10,10,0.12); border-radius: 2px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(10,10,10,0.25); }
+}
+
+/* ── SELECTION COLOR ── */
+::selection {
+  background-color: var(--brand-black);
+  color: var(--brand-white);
+}
+
+/* ── FOCUS VISIBLE (Accessibility) ── */
+/* Shows outline only when navigating with keyboard */
+:focus-visible {
+  outline: 2px solid var(--brand-black);
+  outline-offset: 3px;
+}
+:focus:not(:focus-visible) { outline: none; }
+
+/* ── SAFE AREA UTILITIES ── */
+.pb-safe { padding-bottom: var(--safe-bottom); }
+.pt-safe { padding-top: var(--safe-top); }
+
+@layer components {
+  .product-grid {
+    container-type: inline-size;
+    container-name: grid;
+  }
+
+  @container grid (min-width: 640px) {
+    .product-card { /* tablet: 3-col look */ }
+  }
+
+  @container grid (min-width: 900px) {
+    .product-card { /* desktop: 4-col look */ }
+  }
+}
+
+/* Utility for no scrollbar */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

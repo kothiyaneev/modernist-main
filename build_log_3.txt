@@ -1,0 +1,22 @@
+
+> modernist@0.1.0 build
+> next build
+
+▲ Next.js 16.1.6 (Turbopack)
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 19.0s
+  Running TypeScript ...
+Failed to compile.
+
+./src/components/new-arrivals/FeaturedDrop.tsx:104:59
+Type error: 'product.stockCount' is possibly 'undefined'.
+
+[0m [90m 102 |[39m                                     className[33m=[39m[32m"h-px bg-amber-500 absolute left-0 top-0"[39m
+ [90m 103 |[39m                                     initial[33m=[39m{{ width[33m:[39m [32m'100%'[39m }}
+[31m[1m>[22m[39m[90m 104 |[39m                                     animate[33m=[39m{{ width[33m:[39m [32m`${(product.stockCount / (product.totalStock || 10)) * 100}%`[39m }}
+ [90m     |[39m                                                           [31m[1m^[22m[39m
+ [90m 105 |[39m                                     transition[33m=[39m{{ duration[33m:[39m [35m1.5[39m[33m,[39m ease[33m:[39m [32m'easeOut'[39m[33m,[39m delay[33m:[39m [35m0.5[39m }}
+ [90m 106 |[39m                                 [33m/[39m[33m>[39m
+ [90m 107 |[39m                             [33m<[39m[33m/[39m[33mdiv[39m[33m>[39m[0m
+Next.js build worker exited with code: 1 and signal: null
